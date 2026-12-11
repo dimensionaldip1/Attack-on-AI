@@ -1,0 +1,99 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/map_select.gd" id="1_maps"]
+
+[node name="MapSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_maps")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09, 0.12, 0.17, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(760, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="CenterContainer/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Select Battlefield"
+horizontal_alignment = 1
+
+[node name="Cards" type="HBoxContainer" parent="CenterContainer/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="SnowyCard" type="VBoxContainer" parent="CenterContainer/Panel/VBox/Cards"]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SnowyTitle" type="Label" parent="CenterContainer/Panel/VBox/Cards/SnowyCard"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Snowy Pass (Classic)"
+horizontal_alignment = 1
+
+[node name="SnowyDesc" type="Label" parent="CenterContainer/Panel/VBox/Cards/SnowyCard"]
+layout_mode = 2
+text = "• 1 Enemy Entry Path
+• 1.0x AI Wave Budget
+• 30 Waves | 3 Bosses (10, 20, 30)"
+autowrap_mode = 2
+
+[node name="SnowySelectButton" type="Button" parent="CenterContainer/Panel/VBox/Cards/SnowyCard"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Deploy to Snowy Pass"
+
+[node name="WoodsCard" type="VBoxContainer" parent="CenterContainer/Panel/VBox/Cards"]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="WoodsTitle" type="Label" parent="CenterContainer/Panel/VBox/Cards/WoodsCard"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Whispering Woods (Hard)"
+horizontal_alignment = 1
+
+[node name="WoodsDesc" type="Label" parent="CenterContainer/Panel/VBox/Cards/WoodsCard"]
+layout_mode = 2
+text = "• 2 Enemy Entry Paths (North & South)
+• 1.5x AI Wave Budget + Path Choice
+• 30 Waves | 3 Bosses (10, 20, 30)"
+autowrap_mode = 2
+
+[node name="WoodsSelectButton" type="Button" parent="CenterContainer/Panel/VBox/Cards/WoodsCard"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Deploy to Whispering Woods"
+
+[node name="BackButton" type="Button" parent="CenterContainer/Panel/VBox"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "Back to Menu"

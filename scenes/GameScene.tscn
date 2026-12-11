@@ -1,0 +1,237 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/game_scene.gd" id="1_game"]
+[ext_resource type="Script" path="res://scripts/maps/game_map.gd" id="2_map"]
+
+[node name="GameScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_game")
+
+[node name="Playfield" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="GameMap" type="Node2D" parent="Playfield"]
+script = ExtResource("2_map")
+
+[node name="Towers" type="Node2D" parent="Playfield"]
+
+[node name="Projectiles" type="Node2D" parent="Playfield"]
+
+[node name="Sidebar" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -340.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Sidebar"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="Sidebar/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MapTitleLabel" type="Label" parent="Sidebar/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Snowy Pass"
+horizontal_alignment = 1
+
+[node name="StatsRow" type="HBoxContainer" parent="Sidebar/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="GoldLabel" type="Label" parent="Sidebar/Margin/VBox/StatsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "Gold: 280"
+
+[node name="LivesLabel" type="Label" parent="Sidebar/Margin/VBox/StatsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "Lives: 20"
+horizontal_alignment = 2
+
+[node name="WaveLabel" type="Label" parent="Sidebar/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Wave: 0 / 30"
+
+[node name="CountdownBar" type="ProgressBar" parent="Sidebar/Margin/VBox"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+max_value = 12.0
+value = 10.0
+show_percentage = false
+
+[node name="AIPanel" type="PanelContainer" parent="Sidebar/Margin/VBox"]
+layout_mode = 2
+
+[node name="AIStatusLabel" type="Label" parent="Sidebar/Margin/VBox/AIPanel"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "AI: Scanning initial perimeter..."
+autowrap_mode = 2
+
+[node name="ControlsRow" type="HBoxContainer" parent="Sidebar/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="StartWaveButton" type="Button" parent="Sidebar/Margin/VBox/ControlsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Send Wave"
+
+[node name="SpeedButton" type="Button" parent="Sidebar/Margin/VBox/ControlsRow"]
+layout_mode = 2
+text = "Speed: 1x"
+
+[node name="PauseButton" type="Button" parent="Sidebar/Margin/VBox/ControlsRow"]
+layout_mode = 2
+text = "Menu"
+
+[node name="HideSidebarButton" type="Button" parent="Sidebar/Margin/VBox/ControlsRow"]
+layout_mode = 2
+text = "Hide"
+
+[node name="TowersHeader" type="Label" parent="Sidebar/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Build Towers (Keys 1-6)"
+
+[node name="TowerButtonsBox" type="VBoxContainer" parent="Sidebar/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="InspectorPanel" type="PanelContainer" parent="Sidebar/Margin/VBox"]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Sidebar/Margin/VBox/InspectorPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="InspTitle" type="Label" parent="Sidebar/Margin/VBox/InspectorPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Tower (Tier 1/5)"
+
+[node name="InspStats" type="Label" parent="Sidebar/Margin/VBox/InspectorPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "DMG: 14 | Rate: 1.4/s"
+
+[node name="InspButtons" type="HBoxContainer" parent="Sidebar/Margin/VBox/InspectorPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="UpgradeButton" type="Button" parent="Sidebar/Margin/VBox/InspectorPanel/VBox/InspButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Upgrade"
+
+[node name="TargetButton" type="Button" parent="Sidebar/Margin/VBox/InspectorPanel/VBox/InspButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Target: First"
+
+[node name="SellButton" type="Button" parent="Sidebar/Margin/VBox/InspectorPanel/VBox/InspButtons"]
+layout_mode = 2
+text = "Sell"
+
+[node name="ManualAimButton" type="Button" parent="Sidebar/Margin/VBox/InspectorPanel/VBox"]
+visible = false
+layout_mode = 2
+text = "Set AoE Target (Tier 5)"
+
+[node name="ShowSidebarButton" type="Button" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -120.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 44.0
+grow_horizontal = 0
+text = "Show HUD [Tab]"
+
+[node name="ModalOverlay" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="Center" type="CenterContainer" parent="ModalOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="ModalOverlay/Center"]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="ModalOverlay/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ModalTitle" type="Label" parent="ModalOverlay/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "GAME PAUSED"
+horizontal_alignment = 1
+
+[node name="ModalBody" type="Label" parent="ModalOverlay/Center/Panel/VBox"]
+layout_mode = 2
+text = "Wave: 0 / 30"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ModalButtons" type="HBoxContainer" parent="ModalOverlay/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="ResumeButton" type="Button" parent="ModalOverlay/Center/Panel/VBox/ModalButtons"]
+custom_minimum_size = Vector2(110, 38)
+layout_mode = 2
+text = "Resume"
+
+[node name="SaveExitButton" type="Button" parent="ModalOverlay/Center/Panel/VBox/ModalButtons"]
+custom_minimum_size = Vector2(120, 38)
+layout_mode = 2
+text = "Save & Exit"
+
+[node name="MenuButton" type="Button" parent="ModalOverlay/Center/Panel/VBox/ModalButtons"]
+custom_minimum_size = Vector2(110, 38)
+layout_mode = 2
+text = "Main Menu"
